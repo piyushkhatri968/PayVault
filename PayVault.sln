@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayVault.Domain", "PayVault.Domain\PayVault.Domain.csproj", "{42F073F3-463C-42BB-8249-A60655C89A58}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayVault.Application", "PayVault.Application\PayVault.Application.csproj", "{37A81338-4FC1-4FCD-900B-3DB347B57F29}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayVault.Api", "PayVault.Api\PayVault.Api.csproj", "{242DA907-4C88-4A8B-8C08-775D39391E14}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayVault.Infrastructure", "PayVault.Infrastructure\PayVault.Infrastructure.csproj", "{C113892B-20E9-4591-93C4-62F64E185C47}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{42F073F3-463C-42BB-8249-A60655C89A58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42F073F3-463C-42BB-8249-A60655C89A58}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42F073F3-463C-42BB-8249-A60655C89A58}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42F073F3-463C-42BB-8249-A60655C89A58}.Release|Any CPU.Build.0 = Release|Any CPU
+		{37A81338-4FC1-4FCD-900B-3DB347B57F29}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37A81338-4FC1-4FCD-900B-3DB347B57F29}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37A81338-4FC1-4FCD-900B-3DB347B57F29}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37A81338-4FC1-4FCD-900B-3DB347B57F29}.Release|Any CPU.Build.0 = Release|Any CPU
+		{242DA907-4C88-4A8B-8C08-775D39391E14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{242DA907-4C88-4A8B-8C08-775D39391E14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{242DA907-4C88-4A8B-8C08-775D39391E14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{242DA907-4C88-4A8B-8C08-775D39391E14}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C113892B-20E9-4591-93C4-62F64E185C47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C113892B-20E9-4591-93C4-62F64E185C47}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C113892B-20E9-4591-93C4-62F64E185C47}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C113892B-20E9-4591-93C4-62F64E185C47}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

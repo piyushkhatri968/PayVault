@@ -1,0 +1,55 @@
+<div class="transfer-container">
+    <a routerLink="/dashboard" class="back-link">&larr; Back to dashboard</a>
+    <h2>Send Money</h2>
+
+    <form [formGroup]="transferForm" (ngSubmit)="onSubmit()">
+        <div class="field">
+            <label for="from">From Account ID</label>
+            <input type="text" id="from" formControlName="fromAccountId" placeholder="Your account id">
+            @if(transferForm.get('fromAccountId')?.invalid && transferForm.get("fromAccountId")?.touched){
+            <p class="error">From Account Id is required.</p>
+            }
+        </div>
+
+        <div class="field">
+            <label for="to">To Account ID</label>
+            <input type="text" id="to" formControlName="toAccountId" placeholder="Recipient  account id">
+            @if(transferForm.get('toAccountId')?.invalid && transferForm.get("toAccountId")?.touched){
+            <p class="error">To Account Id is required.</p>
+            }
+        </div>
+
+        <div class="field">
+            <label for="amount">Amount</label>
+            <input id="amount" type="number" step="0.01" formControlName="amount" />
+            @if(transferForm.get('amount')?.invalid && transferForm.get("amount")?.touched){
+            <p class="error">Amount is required.</p>
+            }
+        </div>
+
+        <div class="field">
+            <label for="desc">Description</label>
+            <input type="text" id="desc" formControlName="description">
+        </div>
+
+        @if(errorMessages.length>0){
+        <div class="error-box">
+            @for(msg of errorMessages; track msg){
+            <p class="error">{{msg}}</p>
+            }
+        </div>
+        }
+
+        @if(result){
+        <div class="success-box">
+            <p>✅ Transfer Complete!</p>
+            <p>Amount: {{result.amount | number:'1.2-2'}}</p>
+            <p>Your new balance: {{result.fromAccountNewBalance | number:'1.2-2'}}</p>
+        </div>
+        }
+
+        <button type="submit" [disabled]="isSubmitting">
+            {{isSubmitting? 'Sending...':'Send'}}
+        </button>
+    </form>
+</div>

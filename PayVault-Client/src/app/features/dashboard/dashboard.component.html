@@ -1,0 +1,33 @@
+<div class="dashboard">
+    <header class="dashboard-header">
+        <h1>PayVault</h1>
+        <button class="logout-btn" (click)="logout()">Log out</button>
+    </header>
+
+    <section class="accounts-section">
+        <div class="section-head">
+            <h2>My Accounts</h2>
+            <button class="primary-btn" (click)="createAccount()">New Account</button>
+            <a routerLink="/transfer" class="primary-btn" style="text-decoration:none;">Send Money</a>
+        </div>
+
+        @if(isLoading){
+        <p>Loading ...</p>
+        } @else if(errorMessage){
+        <p class="error">{{errorMessage}}</p>
+        } @else if(accounts?.length === 0){
+        <p>You don't have any accounts yet. Create one to get started.</p>
+        } @else{
+        <div class="account-list">
+            @for(account of accounts; track account.id){
+            <div class="account-card">
+                <div class="account-currency">{{account.currency}}</div>
+                <div class="account-balance">{{account.balance}}</div>
+                <div class="account-id">ID: {{account.id}}</div>
+            </div>
+            }
+        </div>
+        }
+
+    </section>
+</div>

@@ -1,0 +1,21 @@
+# .NET build output
+bin/
+obj/
+*.user
+
+# Visual Studio / Rider
+.vs/
+.idea/
+
+# Angular / Node
+PayVault-Client/node_modules/
+PayVault-Client/dist/
+PayVault-Client/.angular/
+
+# Environment / secrets
+appsettings.Development.json
+*.env
+
+# OS
+Thumbs.db
+.DS_Store
