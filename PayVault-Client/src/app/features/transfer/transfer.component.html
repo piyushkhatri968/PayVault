@@ -4,16 +4,27 @@
 
     <form [formGroup]="transferForm" (ngSubmit)="onSubmit()">
         <div class="field">
-            <label for="from">From Account ID</label>
-            <input type="text" id="from" formControlName="fromAccountId" placeholder="Your account id">
-            @if(transferForm.get('fromAccountId')?.invalid && transferForm.get("fromAccountId")?.touched){
-            <p class="error">From Account Id is required.</p>
+            <label for="fromAccountId">From Account</label>
+            <select id="fromAccountId" formControlName="fromAccountId">
+                <option value="" disabled>Select your account</option>
+                @for (option of transferOptions?.fromOptions ?? []; track option.id) {
+                <option [value]="option.id">{{ option.label + " | " + option.balance }}</option>
+                }
+            </select>
+            @if (transferForm.get('fromAccountId')?.invalid && transferForm.get('fromAccountId')?.touched) {
+            <p class="error">From account is required.</p>
             }
         </div>
 
+
         <div class="field">
             <label for="to">To Account ID</label>
-            <input type="text" id="to" formControlName="toAccountId" placeholder="Recipient  account id">
+            <select id="toAccountId" formControlName="toAccountId">
+                <option value="">Select reciepent account</option>
+                @for(options of transferOptions?.toOptions ?? []; track options.id){
+                <option [value]="options.id">{{options.label + " | " + options.balance}}</option>
+                }
+            </select>
             @if(transferForm.get('toAccountId')?.invalid && transferForm.get("toAccountId")?.touched){
             <p class="error">To Account Id is required.</p>
             }

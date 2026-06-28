@@ -16,10 +16,7 @@
   text-decoration: none;
   font-weight: 600;
 }
-
-.back-link:hover {
-  text-decoration: underline;
-}
+.back-link:hover { text-decoration: underline; }
 
 .transfer-container h2 {
   margin: 0 0 24px;
@@ -40,18 +37,34 @@
   color: #444;
 }
 
-.field input {
+/* inputs AND selects share the same look */
+.field input,
+.field select {
   padding: 10px 12px;
   font-size: 1rem;
   border: 1px solid #d0d0d8;
   border-radius: 8px;
   outline: none;
+  background: #ffffff;
+  color: #1a1a2e;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.field input:focus {
+.field input:focus,
+.field select:focus {
   border-color: #4f46e5;
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* native dropdown arrow + remove default OS styling */
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
 }
 
 button[type="submit"] {
@@ -67,15 +80,8 @@ button[type="submit"] {
   cursor: pointer;
   transition: background 0.15s ease;
 }
-
-button[type="submit"]:hover:not(:disabled) {
-  background: #4338ca;
-}
-
-button[type="submit"]:disabled {
-  background: #a5a3d6;
-  cursor: not-allowed;
-}
+button[type="submit"]:hover:not(:disabled) { background: #4338ca; }
+button[type="submit"]:disabled { background: #a5a3d6; cursor: not-allowed; }
 
 .error {
   color: #dc2626;
@@ -99,13 +105,5 @@ button[type="submit"]:disabled {
   border-radius: 8px;
   color: #166534;
 }
-
-.success-box p {
-  margin: 4px 0;
-  font-size: 0.9rem;
-}
-
-.success-box p:first-child {
-  font-weight: 700;
-  font-size: 1rem;
-}
+.success-box p { margin: 4px 0; font-size: 0.9rem; }
+.success-box p:first-child { font-weight: 700; font-size: 1rem; }

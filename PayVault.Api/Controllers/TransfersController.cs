@@ -26,6 +26,14 @@ public class TransfersController : ControllerBase
         return Ok(result);
     }
 
+    [HttpGet("{options}")]
+    public async Task<IActionResult> GetOptions()
+    {
+        var userId = GetUserId();
+        var result = await _transferService.TransferOptions(userId);
+        return Ok(result);
+    }
+
     private Guid GetUserId()
     {
         var sub = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");

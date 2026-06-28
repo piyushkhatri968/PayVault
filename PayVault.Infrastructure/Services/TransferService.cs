@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using PayVault.Application.Dtos;
 using PayVault.Application.Dtos.Transfers;
 using PayVault.Application.Interfaces;
 using PayVault.Domain.Entities;
@@ -63,7 +64,7 @@ public class TransferService : ITransferService
                 fromAccount.CreatedOn = now;
                 fromAccount.UpdatedOn = now;
 
-                toAccount.Balance +=request.Amount;
+                toAccount.Balance += request.Amount;
                 toAccount.CreatedOn = now;
                 toAccount.UpdatedOn = now;
 
@@ -107,14 +108,37 @@ public class TransferService : ITransferService
             {
                 await transaction.RollbackAsync();
 
-                if(attempt >= MaxRetries)
+                if (attempt >= MaxRetries)
                 {
                     throw new InvalidTransferException("The transfer could not be completed due to high activity. Please try again.");
                 }
 
-                foreach(var entry in _dbContext.ChangeTracker.Entries().ToList())
+                foreach (var entry in _dbContext.ChangeTracker.Entries().ToList())
                     entry.State = EntityState.Detached;
             }
         }
+    }
+
+    public async Task<TransferOptionsDto> TransferOptions(Guid userId)
+    {
+        var fromOptions = await _dbContext.Accounts.Where(a => a.UserId == userId).Select(a => new AccountOptionDto
+        {
+            Id = a.Id,
+            Balance = a.Balance,
+            Label = a.Currency + " account",
+        }).ToListAsync();
+
+        var toOptions = await _dbContext.Accounts.Where(a => a.UserId != userId).Select(a => new AccountOptionDto
+        {
+            Id = a.Id,
+            Balance = a.Balance,
+            Label = a.Currency + " account"
+        }).ToListAsync();
+
+        return new TransferOptionsDto
+        {
+            FromOptions = fromOptions,
+            ToOptions = toOptions
+        };
     }
 }
